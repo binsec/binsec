@@ -729,7 +729,7 @@ module Riscv_to_Dba (M : Riscv_arch.RegisterSize) = struct
       let jump_addr = Virtual_address.add_int instr_size (D_status.addr st) in
       (* We need a temporary value for when dst = src *)
       let base, target =
-        if Bitvector.equal dst src then
+        if reg_num dst = reg_num src then
           let tmp = De.temporary ~size:mode_size "tmp_jalr" in
           (ini (tmp <-- reg_bv src), tmp)
         else (empty, reg_bv src)
