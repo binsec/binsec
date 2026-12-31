@@ -955,7 +955,7 @@ module Riscv_to_Dba (M : Riscv_arch.RegisterSize) = struct
         let imm3 = Bitset.restrict ~lo:10 ~hi:12 bits in
         (* offset[5:3] *)
         let bvoff = Bv.concat [ cut imm2 0; imm3; cut imm2 1 ] in
-        let offset = scale_by 4 (Bv.extend_signed bvoff mode_size) in
+        let offset = scale_by 4 (Bv.extend bvoff mode_size) in
         lw st ~dst ~offset ~src:base
 
       let ld st bits =
@@ -967,7 +967,7 @@ module Riscv_to_Dba (M : Riscv_arch.RegisterSize) = struct
         let imm3 = Bitset.restrict ~lo:10 ~hi:12 bits in
         (* offset[5:3] *)
         let bvoff = Bv.concat [ imm2; imm3 ] in
-        let offset = scale_by 8 (Bv.extend_signed bvoff mode_size) in
+        let offset = scale_by 8 (Bv.extend bvoff mode_size) in
         ld st ~dst ~offset ~src:base
 
       let li st ~dst ~imm5 ~imm1 =
