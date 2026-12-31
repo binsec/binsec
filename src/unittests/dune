@@ -28,3 +28,12 @@
   (:standard -open Binsec_base))
  ; bytecode tests fail to link in nix-shell
  (modes native))
+
+(test
+ (name t_riscv)
+ (modules t_riscv)
+ (libraries binsec binsec.isa.riscv ounit2)
+ (flags
+  (:standard -open Binsec))
+ ; bytecode tests fail to link in nix-shell
+ (modes native))
